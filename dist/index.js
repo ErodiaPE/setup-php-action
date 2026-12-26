@@ -52,7 +52,7 @@ function run() {
             const absoluteInstallPath = path.resolve(installPath);
             const pmVersionMajor = core.getInput('pm-version-major');
             //TODO: MacOS and Windows support
-            const binaryTarballUrl = `https://github.com/axolotl-pm/PHP-Binaries/releases/download/pm${pmVersionMajor}-php-${phpVersion}-latest/PHP-${phpVersion}-Linux-x86_64-PM${pmVersionMajor}.tar.gz`;
+            const binaryTarballUrl = `https://github.com/ErodiaPE/PHP-Binaries/releases/download/pm${pmVersionMajor}-php-${phpVersion}-latest/PHP-${phpVersion}-Linux-x86_64-PM${pmVersionMajor}.tar.gz`;
             core.info(`Downloading PHP binary: ${binaryTarballUrl}`);
             const binaryTarballPath = yield toolCache.downloadTool(binaryTarballUrl);
             const binaryDir = yield toolCache.extractTar(binaryTarballPath, absoluteInstallPath);
@@ -69,7 +69,7 @@ function run() {
                 const phpIniRaw = yield fs_1.promises.readFile(phpIniPath, 'utf-8');
                 if (phpIniRaw.match(/^extension_dir.+$/m)) {
                     core.info(`Replacing extension_dir in php.ini: "${extensionDir}"`);
-                    yield fs_1.promises.writeFile(phpIniPath, phpIniRaw.replace(/^extension_dir.+$/, 'extension_dir="${extensionDir}"'));
+                    yield fs_1.promises.writeFile(phpIniPath, phpIniRaw.replace(/^extension_dir.+$/m, `extension_dir="${extensionDir}"`));
                 }
                 else {
                     core.info(`Adding extension_dir to php.ini: "${extensionDir}"`);

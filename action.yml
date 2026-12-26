@@ -1,10 +1,10 @@
-name: 'Setup PHP for Axolotl-PM'
-description: 'Install PHP and Composer for Axolotl-PM and related projects'
-author: 'axolotl-pm'
+name: 'Setup PHP for ErodiaPE'
+description: 'Install ErodiaPE PHP binaries and Composer for PocketMine-MP and related projects'
+author: 'ErodiaPE'
 inputs:
   php-version:
     required: true
-    description: 'PHP version to install, e.g. "8.1" - see all available at https://github.com/axolotl-pm/PHP-Binaries/releases?q=latest'
+    description: 'PHP version to install, e.g. "8.4" - see all available at https://github.com/ErodiaPE/PHP-Binaries/releases?q=latest'
   install-path:
     required: true
     description: 'Path to install the binary to'
